@@ -1,0 +1,1 @@
+struct Point { int x; float y; }; enum Mode { OFF, ON }; volatile struct Point point = { 1, 2 }; int values[3] = {1,2,3}; enum Mode mode; int *ptr; static int hidden = 9; int main(void) { static int counter; return point.x + values[0] + hidden + counter + (int)mode + (ptr != 0); }

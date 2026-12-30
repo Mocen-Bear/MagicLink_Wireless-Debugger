@@ -1,0 +1,7 @@
+# Debugger source provenance
+
+The experimental debugger component vendors the ESP32 port from [Farpatch](https://github.com/farpatch/farpatch) at `eb736fe0efbd66a35df578456cd9f53b4dc5e99d`, including its Black Magic fork at `116a72e75204179bcdfa49e5426466652bb68437`. Farpatch describes ESP32-S3 and network GDB support. MagicLink's integration is incomplete and has not been verified on hardware. Source files retain individual copyright and license notices; upstream GPL texts are included with the source.
+
+Ebiroll/esp32_blackmagic commit `a349dca4c50c0ff2446736381dcf2d4225393ca4` and Black Magic Debug commit `3424d0a02b036ad031c3abb36f56574142195216` were also inspected, but are not the selected backend. Integration needs board validation, safe GPIO assignment and shared scheduling.
+
+MagicLink reuses the upstream RTT poller (`src/rtt.c`, MIT) with bounded discovery, descriptor validation and up-channel-only hooks; the GDB monitor's independent RTT controls are not enabled, so the service owns that shared state. The target/Cortex-M/STM32F4 detach path has a preserve-state variant sharing existing cleanup; normal GDB detach keeps its upstream resume behavior. Local changes also provide flush/end helpers without an implicit reset, configurable GPIO, and the network/control-ownership integration. Copyright and license headers remain in the vendored files. Host tests use production routines with simulated target memory or transports; hardware behavior remains unverified.

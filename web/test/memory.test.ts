@@ -1,0 +1,4 @@
+import {it,expect} from 'vitest';
+import {scalar,scalarHex,sampleRecord} from '../src/memory';
+it('validates and decodes a sampler record',()=>{const b=new Uint8Array(36),d=new DataView(b.buffer);d.setUint32(0,1,true);d.setUint32(4,1,true);d.setUint32(28,4,true);d.setFloat32(32,3.25,true);expect(sampleRecord(b,1,'f32')).toBe(3.25);d.setUint16(8,1,true);expect(()=>sampleRecord(b,1,'f32')).toThrow('状态 1');expect(()=>scalar(b,'u32')).toThrow()});
+it('formats full little-endian bit patterns without 32-bit truncation',()=>{expect(scalarHex(Uint8Array.of(0xff,0xff,0xff,0xff))).toBe('ffffffff');expect(scalarHex(Uint8Array.of(0xff))).toBe('ff');expect(scalarHex(Uint8Array.of(0x34,0x12))).toBe('1234');const f64=new Uint8Array(8);new DataView(f64.buffer).setFloat64(0,-2,true);expect(scalarHex(f64)).toBe('c000000000000000')});

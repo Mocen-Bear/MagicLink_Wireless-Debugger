@@ -1,0 +1,1 @@
+idf_component_register(SRCS "magiclink_services.c" "magiclink_dedup.c" "magiclink_fleet.c" INCLUDE_DIRS "include" REQUIRES esp_http_server cjson magiclink_debug magiclink_network esp_timer esp_driver_uart esp_driver_gpio mbedtls lwip esp_app_format esp_wifi)

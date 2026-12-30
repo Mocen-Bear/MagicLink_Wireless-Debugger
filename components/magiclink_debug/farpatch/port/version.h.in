@@ -1,0 +1,43 @@
+#include "sdkconfig.h"
+#pragma once
+#define FIRMWARE_VERSION "@_farpatch_build_version@"
+#define FARPATCH_VERSION FIRMWARE_VERSION
+#define BMP_VERSION      "@_bmp_version@"
+#define BUILD_TIMESTAMP  "@_time_stamp@"
+
+#ifdef CONFIG_FARPATCH_DVT2
+#define HARDWARE_VERSION "Farpatch DVT2"
+#endif
+#ifdef CONFIG_FARPATCH_DVT3
+#define HARDWARE_VERSION "Farpatch DVT3"
+#endif
+#ifdef CONFIG_FARPATCH_DVT3_NOPSU
+#define HARDWARE_VERSION "Farpatch DVT3 (no power supply)"
+#endif
+#ifdef CONFIG_FARPATCH_DVT4
+#define HARDWARE_VERSION "Farpatch DVT4"
+#endif
+#ifdef CONFIG_FARPATCH_DVT5
+#define HARDWARE_VERSION "Farpatch DVT5"
+#endif
+#ifdef CONFIG_FARPATCH_DVT6
+#define HARDWARE_VERSION "Farpatch DVT6"
+#endif
+#ifdef CONFIG_FARPATCH_DVT7
+#define HARDWARE_VERSION "Farpatch DVT7"
+#endif
+#ifdef CONFIG_ESP32C3_MINI1
+#define HARDWARE_VERSION "ESP32C3-MINI1"
+#endif
+#ifdef CONFIG_M5_STAMP
+#define HARDWARE_VERSION "M5 Stamp"
+#endif
+#ifdef CONFIG_GIBRALTAR
+#define HARDWARE_VERSION "Gibraltar"
+#endif
+#ifdef CONFIG_ESP32_WROVER_B
+#define HARDWARE_VERSION "ESP32-WROVER-B"
+#endif
+#ifdef CONFIG_CUSTOM_HARDWARE
+#define HARDWARE_VERSION "Custom PCB"
+#endif

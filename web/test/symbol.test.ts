@@ -1,0 +1,3 @@
+import {it,expect} from 'vitest';
+import {findSymbol} from '../src/elf';
+it('finds defined RTT symbol and rejects a corrupt section',()=>{const b=new ArrayBuffer(256),d=new DataView(b);d.setUint32(32,52,true);d.setUint16(46,40,true);d.setUint16(48,3,true);d.setUint32(92+4,2,true);d.setUint32(92+16,172,true);d.setUint32(92+20,16,true);d.setUint32(92+24,2,true);d.setUint32(92+36,16,true);d.setUint32(132+16,188,true);d.setUint32(132+20,13,true);d.setUint32(172,1,true);d.setUint32(176,0x20000020,true);d.setUint16(186,1,true);new Uint8Array(b).set(new TextEncoder().encode('\0_SEGGER_RTT\0'),188);expect(findSymbol(b,'_SEGGER_RTT')).toBe(0x20000020);d.setUint32(132+16,255,true);expect(()=>findSymbol(b,'_SEGGER_RTT')).toThrow()});

@@ -1,0 +1,2 @@
+#pragma once
+#define CONFIG_MAGICLINK_BMD_EXPERIMENTAL 1

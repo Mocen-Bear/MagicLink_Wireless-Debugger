@@ -1,0 +1,6 @@
+# Actual bench wiring confirmed by the user, 2026-11-15.
+# Append after sdkconfig.defaults when creating a fresh configuration.
+CONFIG_MAGICLINK_SWD_ENABLE=y
+CONFIG_MAGICLINK_BMD_EXPERIMENTAL=y
+CONFIG_MAGICLINK_SWCLK_GPIO=12
+CONFIG_MAGICLINK_SWDIO_GPIO=11

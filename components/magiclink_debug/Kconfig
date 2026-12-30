@@ -1,0 +1,23 @@
+menu "MagicLink debug hardware"
+config MAGICLINK_SWD_ENABLE
+    bool "Enable experimental SWD GPIO transport"
+    default n
+    help
+        Enable only after choosing safe GPIOs and verifying electrical levels.
+config MAGICLINK_BMD_EXPERIMENTAL
+    bool "Build experimental Black Magic target core"
+    default n
+    depends on MAGICLINK_SWD_ENABLE
+    help
+        Experimental port; target, flash and GDB paths are not validated.
+config MAGICLINK_SWCLK_GPIO
+    int "SWCLK GPIO (-1 is unassigned)"
+    range -1 48
+    default -1
+    depends on MAGICLINK_SWD_ENABLE
+config MAGICLINK_SWDIO_GPIO
+    int "SWDIO GPIO (-1 is unassigned)"
+    range -1 48
+    default -1
+    depends on MAGICLINK_SWD_ENABLE
+endmenu

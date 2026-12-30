@@ -1,0 +1,55 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "gdbtarget",
+      "request": "attach",
+      "name": "Eclipse CDT GDB Adapter"
+    },
+    {
+      "type": "cortex-debug",
+      "servertype": "bmp",
+      "BMPGDBSerialPort": "${input:magiclinkGdbTarget}",
+      "interface": "swd",
+      "targetId": 1,
+      "cwd": "${workspaceFolder}",
+      "executable": "${input:magiclinkTargetElf}",
+      "showDevDebugOutput": "raw",
+      "request": "attach",
+      "name": "MagicLink: Cortex-Debug Attach",
+      "preAttachCommands": [
+        "monitor frequency 500000"
+      ]
+    },
+    {
+      "type": "cortex-debug",
+      "servertype": "bmp",
+      "BMPGDBSerialPort": "${input:magiclinkGdbTarget}",
+      "interface": "swd",
+      "targetId": 1,
+      "cwd": "${workspaceFolder}",
+      "executable": "${input:magiclinkTargetElf}",
+      "showDevDebugOutput": "raw",
+      "request": "launch",
+      "name": "MagicLink: Cortex-Debug Flash and Debug",
+      "preLaunchCommands": [
+        "monitor frequency 500000",
+        "monitor vector_catch enable reset"
+      ],
+      "breakAfterReset": true
+    }
+  ],
+  "inputs": [
+    {
+      "id": "magiclinkGdbTarget",
+      "type": "promptString",
+      "description": "MagicLink GDB 地址",
+      "default": "192.168.2.139:3333"
+    },
+    {
+      "id": "magiclinkTargetElf",
+      "type": "promptString",
+      "description": "目标 ELF 绝对路径（Flash and Debug 会改写目标 Flash）"
+    }
+  ]
+}

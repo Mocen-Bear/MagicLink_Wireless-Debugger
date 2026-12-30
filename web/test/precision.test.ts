@@ -1,0 +1,3 @@
+import {it,expect} from 'vitest';import {Samples,Parser} from '../src/streams';
+it('preserves f64 and u32 precision across ring wrap',()=>{const s=new Samples(1,2);s.push([1]);s.push([4294967295]);s.push([1.00000000001]);expect(s.row(0)[0]).toBe(4294967295);expect(s.row(1)[0]).toBe(1.00000000001);expect(()=>new Samples(1.5)).toThrow()});
+it('accepts a large block with many short lines but rejects one long line',()=>{let count=0;const p=new Parser('csv',1,()=>count++);p.feed(new TextEncoder().encode('1\n'.repeat(40000)));expect(count).toBe(40000);expect(()=>p.feed(new TextEncoder().encode('1'.repeat(65537)))).toThrow()});

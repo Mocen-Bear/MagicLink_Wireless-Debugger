@@ -1,0 +1,387 @@
+{
+  "kind": "A-observer-admission-and-readonly",
+  "version": "1.0",
+  "started_at_local": "2026-12-23 14:43:25",
+  "base_url": "http://192.168.4.1",
+  "ws_url": "ws://192.168.4.1/api/v1/stream",
+  "node": "v24.21.0",
+  "safety": {
+    "opensWebSocketsOnly": true,
+    "targetWritesByTest": "only one observer-authenticated POST /api/v1/target/halt, expected 409 control_required before dedup/target layer; skipped if baseline target_state is not disconnected",
+    "doesNot": [
+      "connect target",
+      "disconnect target",
+      "reset target",
+      "flash",
+      "OTA",
+      "network writes",
+      "UART/RTT settings",
+      "sampler writes",
+      "GDB"
+    ]
+  },
+  "assertions": [
+    {
+      "name": "baseline_target_disconnected",
+      "pass": true,
+      "detail": "target_state=disconnected; target_execution=disconnected; target_epoch=2"
+    },
+    {
+      "name": "capability_observer_role",
+      "pass": true,
+      "detail": "observer_role=true"
+    },
+    {
+      "name": "capability_max_connections_4",
+      "pass": true,
+      "detail": "max_connections=4"
+    },
+    {
+      "name": "capability_max_observers_3",
+      "pass": true,
+      "detail": "max_observers=3"
+    },
+    {
+      "name": "capability_max_controllers_1",
+      "pass": true,
+      "detail": "max_controllers=1"
+    },
+    {
+      "name": "control_role",
+      "pass": true,
+      "detail": "role=control, connection_id=a0aea84485558b2d"
+    },
+    {
+      "name": "three_observer_hellos_ok",
+      "pass": true,
+      "detail": "#1:ok role=observer; #2:ok role=observer; #3:ok role=observer"
+    },
+    {
+      "name": "three_observer_roles",
+      "pass": true,
+      "detail": "#1:observer; #2:observer; #3:observer"
+    },
+    {
+      "name": "four_unique_connection_ids",
+      "pass": true,
+      "detail": "a0aea84485558b2d, a0aea84485558b2c, a0aea84485558b2f, a0aea84485558b2e"
+    },
+    {
+      "name": "fifth_does_not_get_observer_role",
+      "pass": true,
+      "detail": "rejected: stage=closed_before_hello error=socket closed before hello closeCode=1006"
+    },
+    {
+      "name": "observer_halt_rejected_409_control_required",
+      "pass": true,
+      "detail": "HTTP 409; code=control_required"
+    },
+    {
+      "name": "observer_halt_no_target_state_change",
+      "pass": true,
+      "detail": "before={\"state\":\"disconnected\",\"epoch\":2,\"exec\":\"disconnected\"}; after={\"state\":\"disconnected\",\"epoch\":2,\"exec\":\"disconnected\"}"
+    },
+    {
+      "name": "cleanup_controller_none",
+      "pass": true,
+      "detail": "{\"target_state\":\"disconnected\",\"target_execution\":\"disconnected\",\"target_epoch\":2,\"controller\":\"none\",\"maintenance\":false,\"backend_available\":true,\"boot_id\":\"a0aea84485558b29\"}"
+    }
+  ],
+  "sessions": {
+    "control": {
+      "ok": true,
+      "stage": "hello",
+      "role": "control",
+      "connection_id": "a0aea84485558b2d",
+      "error": null,
+      "elapsed_ms": 63,
+      "events": [
+        {
+          "at_ms": 9,
+          "type": "open"
+        },
+        {
+          "at_ms": 10,
+          "type": "sent_hello",
+          "role": "control"
+        },
+        {
+          "at_ms": 62,
+          "type": "message",
+          "payload": {
+            "op": "hello",
+            "version": 1,
+            "connection_id": "a0aea84485558b2d",
+            "role": "control"
+          }
+        },
+        {
+          "at_ms": 63,
+          "type": "message",
+          "payload": {
+            "event": "control.changed",
+            "data": {
+              "state": "acquired",
+              "controller": "websocket",
+              "connection_id": "a0aea84485558b2d"
+            }
+          }
+        },
+        {
+          "at_ms": 1836,
+          "type": "close",
+          "code": 1005,
+          "reason": "",
+          "wasClean": true
+        }
+      ]
+    },
+    "observer_1": {
+      "ok": true,
+      "stage": "hello",
+      "role": "observer",
+      "connection_id": "a0aea84485558b2c",
+      "error": null,
+      "elapsed_ms": 59,
+      "events": [
+        {
+          "at_ms": 4,
+          "type": "open"
+        },
+        {
+          "at_ms": 4,
+          "type": "sent_hello",
+          "role": "observer"
+        },
+        {
+          "at_ms": 59,
+          "type": "message",
+          "payload": {
+            "op": "hello",
+            "version": 1,
+            "connection_id": "a0aea84485558b2c",
+            "role": "observer"
+          }
+        },
+        {
+          "at_ms": 1322,
+          "type": "close",
+          "code": 1005,
+          "reason": "",
+          "wasClean": true
+        }
+      ]
+    },
+    "observer_2": {
+      "ok": true,
+      "stage": "hello",
+      "role": "observer",
+      "connection_id": "a0aea84485558b2f",
+      "error": null,
+      "elapsed_ms": 64,
+      "events": [
+        {
+          "at_ms": 10,
+          "type": "open"
+        },
+        {
+          "at_ms": 11,
+          "type": "sent_hello",
+          "role": "observer"
+        },
+        {
+          "at_ms": 64,
+          "type": "message",
+          "payload": {
+            "op": "hello",
+            "version": 1,
+            "connection_id": "a0aea84485558b2f",
+            "role": "observer"
+          }
+        },
+        {
+          "at_ms": 1143,
+          "type": "close",
+          "code": 1005,
+          "reason": "",
+          "wasClean": true
+        }
+      ]
+    },
+    "observer_3": {
+      "ok": true,
+      "stage": "hello",
+      "role": "observer",
+      "connection_id": "a0aea84485558b2e",
+      "error": null,
+      "elapsed_ms": 96,
+      "events": [
+        {
+          "at_ms": 41,
+          "type": "open"
+        },
+        {
+          "at_ms": 41,
+          "type": "sent_hello",
+          "role": "observer"
+        },
+        {
+          "at_ms": 96,
+          "type": "message",
+          "payload": {
+            "op": "hello",
+            "version": 1,
+            "connection_id": "a0aea84485558b2e",
+            "role": "observer"
+          }
+        },
+        {
+          "at_ms": 941,
+          "type": "close",
+          "code": 1005,
+          "reason": "",
+          "wasClean": true
+        }
+      ]
+    },
+    "fifth": {
+      "ok": false,
+      "stage": "closed_before_hello",
+      "role": null,
+      "connection_id": null,
+      "error": "socket closed before hello",
+      "elapsed_ms": 30,
+      "close": {
+        "code": 1006,
+        "reason": "",
+        "wasClean": false
+      },
+      "closed": true,
+      "events": [
+        {
+          "at_ms": 22,
+          "type": "open"
+        },
+        {
+          "at_ms": 23,
+          "type": "sent_hello",
+          "role": "observer"
+        },
+        {
+          "at_ms": 30,
+          "type": "error_event",
+          "message": ""
+        },
+        {
+          "at_ms": 30,
+          "type": "close",
+          "code": 1006,
+          "reason": "",
+          "wasClean": false
+        }
+      ]
+    }
+  },
+  "steps": [
+    "14:43:25 preflight GET status/capabilities",
+    "14:43:25 open WS hello control",
+    "14:43:25 open WS hello observer #1",
+    "14:43:26 open WS hello observer #2",
+    "14:43:26 open WS hello observer #3",
+    "14:43:26 open a fifth WS hello observer (must be refused)",
+    "14:43:26 observer-authenticated POST /api/v1/target/halt (expect 409 control_required; no target attachment)",
+    "14:43:27 cleanup: close observer sockets, fifth attempt if open, then control socket"
+  ],
+  "checks": {
+    "baseline": {
+      "target_state": "disconnected",
+      "target_execution": "disconnected",
+      "target_epoch": 2,
+      "controller": "none",
+      "maintenance": false,
+      "backend_available": true,
+      "boot_id": "a0aea84485558b29"
+    },
+    "capabilities": {
+      "api_version": 1,
+      "ota_available": true,
+      "stream_version": 1,
+      "debug_backend_available": true,
+      "min_sampler_period_us": 1000,
+      "max_connections": 4,
+      "max_controllers": 1,
+      "max_observers": 3,
+      "exclusive_connection": false,
+      "observer_role": true,
+      "maintenance_events": true,
+      "target_execution_query": true,
+      "max_sampler_ranges": 32,
+      "max_sampler_bytes": 1024,
+      "flash_buffer_bytes": 4096,
+      "flash_program_unit": 1024,
+      "rtt_available": true,
+      "max_rtt_channels": 2,
+      "dedup_slots": 8,
+      "dedup_window_ms": 60000,
+      "dedup_response_bytes": 512
+    },
+    "after_control_hello": {
+      "target_state": "disconnected",
+      "target_execution": "disconnected",
+      "target_epoch": 2,
+      "controller": "websocket",
+      "maintenance": false,
+      "backend_available": true,
+      "boot_id": "a0aea84485558b29"
+    },
+    "with_four_sessions": {
+      "target_state": "disconnected",
+      "target_execution": "disconnected",
+      "target_epoch": 2,
+      "controller": "websocket",
+      "maintenance": false,
+      "backend_available": true,
+      "boot_id": "a0aea84485558b29"
+    },
+    "with_fifth_attempt": {
+      "target_state": "disconnected",
+      "target_execution": "disconnected",
+      "target_epoch": 2,
+      "controller": "websocket",
+      "maintenance": false,
+      "backend_available": true,
+      "boot_id": "a0aea84485558b29"
+    },
+    "observer_halt": {
+      "http_status": 409,
+      "error_code": "control_required",
+      "error_message": "A live control connection is required",
+      "response_text": "{\"error\":{\"code\":\"control_required\",\"message\":\"A live control connection is required\",\"details\":{}}}",
+      "observer_connection_id": "a0aea84485558b2c",
+      "request_id": "accept-A-observer-halt-cc7e39e2-d23c-447a-9e16-2f8bba91a2d5"
+    },
+    "after_observer_halt": {
+      "target_state": "disconnected",
+      "target_execution": "disconnected",
+      "target_epoch": 2,
+      "controller": "websocket",
+      "maintenance": false,
+      "backend_available": true,
+      "boot_id": "a0aea84485558b29"
+    },
+    "after_cleanup": {
+      "target_state": "disconnected",
+      "target_execution": "disconnected",
+      "target_epoch": 2,
+      "controller": "none",
+      "maintenance": false,
+      "backend_available": true,
+      "boot_id": "a0aea84485558b29"
+    }
+  },
+  "warnings": [],
+  "error": null,
+  "finished_at_local": "2026-12-23 14:43:28",
+  "passed": true,
+  "failed_assertions": []
+}

@@ -1,0 +1,17 @@
+﻿capabilities {"api_version":1,"ota_available":true,"stream_version":1,"debug_backend_available":true,"min_sampler_period_us":1000,"max_connections":4,"max_controllers":1,"max_observers":3,"exclusive_connection":false,"observer_role":true,"maintenance_events":true,"target_execution_query":true,"max_sampler_ranges":32,"max_sampler_bytes":1024,"flash_buffer_bytes":4096,"flash_program_unit":1024,"rtt_available":true,"max_rtt_channels":2,"dedup_slots":8,"dedup_window_ms":60000,"dedup_response_bytes":512}
+status {"boot_id":"ed3e0376cd86aedd","target_state":"disconnected","http_core":0,"maintenance":false,"backend_available":true,"target_epoch":30,"target_execution":"disconnected","controller":"none"}
+WS hello owner
+WS hello second-client
+WS hello owner
+connect response 200 {"state":"succeeded"} dedup replay passed
+F407 RAM read passed
+RTT config 200 {"enabled":true,"state":"searching","poll_period_us":10000}
+RTT channels {"channels":[{"source":"uart/0/rx","enabled":true,"usage":"log","stream_id":29},{"source":"rtt/up/0","enabled":true,"available":true,"usage":"log","state":"running","stream_id":102,"fixed_address_invalidated":false},{"source":"rtt/up/1","enabled":true,"available":true,"usage":"data","state":"running","stream_id":103,"fixed_address_invalidated":false}]}
+RTT telemetry {"binaryFrames":0,"bytes":0,"streams":{},"events":[{"event":"target.state","data":{"target_state":"connected","target_connected":true,"target_epoch":31,"controller":"websocket","target_execution":"running"}},{"op":"subscribed","request_id":"board-sub","streams":[{"source":"rtt/up/0","stream_id":100},{"source":"rtt/up/1","stream_id":101}]},{"event":"stream.started","data":{"stream_id":102,"reason":"bound","source":"rtt/up/0"}},{"event":"stream.started","data":{"stream_id":103,"reason":"bound","source":"rtt/up/1"}}]}
+RTT stop 200 {"enabled":false,"state":"disabled","poll_period_us":10000}
+resume 200 {"state":"succeeded"}
+disconnect 200 {"state":"succeeded"}
+disconnect 200 {"state":"succeeded"}
+active disconnect and repeat passed
+PASS: HTTP, embedded page, WS hello, exclusive owner, second-client rejection, replay and conflict
+

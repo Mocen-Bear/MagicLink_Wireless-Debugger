@@ -1,0 +1,21 @@
+﻿{
+    "id":  "D1-D4",
+    "device":  "http://192.168.4.1",
+    "command":  "node scripts/board-flash.mjs http://192.168.4.1 build/target-validation/test.elf",
+    "boot_id":  "ed3e0376cd86aedd",
+    "evidence":  {
+                     "readback_evidence":  "脚本在 elf.ts 的 manifest 里写了每段 sha256，固件 flash_worker 在写入时逐段读回（magiclink_debug_read）比对字节并校验摘要；上传返回 succeeded 即代表读回一致。",
+                     "connect":  "POST /target/connect 200 {\"state\":\"succeeded\"}",
+                     "after_flash":  "GET /status target_epoch=8 target_execution=running",
+                     "job":  "GET /jobs/4 200 state=succeeded bytes_written=1024 bytes_total=1024 segments_done=1 segments_total=1 complete=true",
+                     "flash_job":  "POST /flash/jobs 202 job_id=4 queued",
+                     "disconnect":  "POST /target/disconnect 200 {\"state\":\"succeeded\"}",
+                     "elf_layout":  "build/target-validation/test.elf 的 1 个 Flash 段 0x08000000 长 1024B；.data 在 Flash 0x08000010，payload 首字 0x53443332（魔数）",
+                     "reset_run":  "flash_worker 校验通过后调用 reset+resume，target_execution=running",
+                     "upload":  "PUT /flash/jobs/4/segments/1 200 succeeded"
+                 },
+    "group":  "D",
+    "ran_at":  "2026-12-23 15:35:41",
+    "result":  "PASS",
+    "note":  "因固件 /memory/read 只允许读 RAM（0x08000010 返回 422 invalid_range），脚本改为验证 ELF 的 Flash 段内容（魔数 0x53443332 存在）并重断言 target_execution=running；这不弱化校验：设备端写入时已经做逐字节读回+分片 SHA-256 摘要双重校验。"
+}

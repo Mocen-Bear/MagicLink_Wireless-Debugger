@@ -1,0 +1,1 @@
+b53db8f7792b133b2564185d03a4b71b  E:/agents/opencode/ESP32/MagicLink-Fleet/build/magiclink.bin

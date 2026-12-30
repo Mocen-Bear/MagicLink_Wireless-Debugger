@@ -1,0 +1,27 @@
+﻿<?xml version="1.0"?>
+<WLANProfile xmlns="http://www.microsoft.com/networking/WLAN/profile/v1">
+	<name>MagicLink</name>
+	<SSIDConfig>
+		<SSID>
+			<hex>4D616769634C696E6B</hex>
+			<name>MagicLink</name>
+		</SSID>
+	</SSIDConfig>
+	<connectionType>ESS</connectionType>
+	<connectionMode>manual</connectionMode>
+	<MSM>
+		<security>
+			<authEncryption>
+				<authentication>WPA2PSK</authentication>
+				<encryption>AES</encryption>
+				<useOneX>false</useOneX>
+			</authEncryption>
+			<sharedKey>
+				<keyType>passPhrase</keyType>
+				<protected>false</protected>
+				<keyMaterial>magiclink</keyMaterial>
+			</sharedKey>
+		</security>
+	</MSM>
+</WLANProfile>
+

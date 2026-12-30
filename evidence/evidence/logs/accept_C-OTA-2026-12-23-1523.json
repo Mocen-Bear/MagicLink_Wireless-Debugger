@@ -1,0 +1,11 @@
+{
+  "group": "C",
+  "timestamp": "2026-12-23T15:23:16+08:00",
+  "baseline": {"boot_id": 1923288356, "partition": "ota_0", "build_id": "a59dddbf9ca8bf8286219e8e6759d5697b68a20132b38f1b9d29fa9014a3f4f9", "version": "1"},
+  "bad_sha256": {"http": 422, "body": {"error": "ESP_ERR_INVALID_CRC"}, "device_unchanged": true},
+  "upload": {"http": 200, "body": {"state": "rebooting", "build_id": "d05227b9e7785cb2d422401cbb1181ec42956eeecf694cc719425fe86c7fdb53"}},
+  "maintenance": {"ota.maintenance": true, "halt_http": 409, "new_hello": "connection_busy"},
+  "after_reboot": {"boot_id": "ed3e0376cd86aedd", "partition": "ota_1", "build_id": "d05227b9e7785cb2d422401cbb1181ec42956eeecf694cc719425fe86c7fdb53", "version": "5452d4e-dirty", "pending_verify": false, "ready": true, "maintenance": false},
+  "serial_log": {"Loaded app from partition at offset": "0x410000", "ELF file SHA256": "d05227b9e..."},
+  "verdict": "PASS"
+}

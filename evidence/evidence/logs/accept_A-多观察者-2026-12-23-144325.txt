@@ -1,0 +1,24 @@
+MagicLink 第一版 · A 组多只读观察者自动验收（2026-12-23 14:43:25）
+地址：http://192.168.4.1
+结论：全部自动断言通过
+基线：{"target_state":"disconnected","target_execution":"disconnected","target_epoch":2,"controller":"none","maintenance":false,"backend_available":true,"boot_id":"a0aea84485558b29"}
+四个会话：{"target_state":"disconnected","target_execution":"disconnected","target_epoch":2,"controller":"websocket","maintenance":false,"backend_available":true,"boot_id":"a0aea84485558b29"}
+第5个尝试后：{"target_state":"disconnected","target_execution":"disconnected","target_epoch":2,"controller":"websocket","maintenance":false,"backend_available":true,"boot_id":"a0aea84485558b29"}
+观察者写操作拒绝：{"http_status":409,"error_code":"control_required","error_message":"A live control connection is required","response_text":"{\"error\":{\"code\":\"control_required\",\"message\":\"A live control connection is required\",\"details\":{}}}","observer_connection_id":"a0aea84485558b2c","request_id":"accept-A-observer-halt-cc7e39e2-d23c-447a-9e16-2f8bba91a2d5"}
+清理后：{"target_state":"disconnected","target_execution":"disconnected","target_epoch":2,"controller":"none","maintenance":false,"backend_available":true,"boot_id":"a0aea84485558b29"}
+
+[PASS] baseline_target_disconnected — target_state=disconnected; target_execution=disconnected; target_epoch=2
+[PASS] capability_observer_role — observer_role=true
+[PASS] capability_max_connections_4 — max_connections=4
+[PASS] capability_max_observers_3 — max_observers=3
+[PASS] capability_max_controllers_1 — max_controllers=1
+[PASS] control_role — role=control, connection_id=a0aea84485558b2d
+[PASS] three_observer_hellos_ok — #1:ok role=observer; #2:ok role=observer; #3:ok role=observer
+[PASS] three_observer_roles — #1:observer; #2:observer; #3:observer
+[PASS] four_unique_connection_ids — a0aea84485558b2d, a0aea84485558b2c, a0aea84485558b2f, a0aea84485558b2e
+[PASS] fifth_does_not_get_observer_role — rejected: stage=closed_before_hello error=socket closed before hello closeCode=1006
+[PASS] observer_halt_rejected_409_control_required — HTTP 409; code=control_required
+[PASS] observer_halt_no_target_state_change — before={"state":"disconnected","epoch":2,"exec":"disconnected"}; after={"state":"disconnected","epoch":2,"exec":"disconnected"}
+[PASS] cleanup_controller_none — {"target_state":"disconnected","target_execution":"disconnected","target_epoch":2,"controller":"none","maintenance":false,"backend_available":true,"boot_id":"a0aea84485558b29"}
+
+JSON：<repo-path>\_acceptance_evidence\A-多观察者-2026-12-23-144325.json

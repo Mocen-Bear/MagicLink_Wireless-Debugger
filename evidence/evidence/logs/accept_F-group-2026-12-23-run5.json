@@ -1,0 +1,60 @@
+{
+  "id": "F1-F4",
+  "group": "F",
+  "ran_at": "2026-12-23 approx 18:10",
+  "device": "http://192.168.4.1",
+  "boot_id": "ed3e0376cd86aedd",
+  "target_epoch": 35,
+  "script": "scripts/f_acceptance_run.mjs",
+  "log": "F-group-2026-12-23-run5.log",
+  "artifact_flash": {
+    "elf": "build/target-validation/rttecho.elf",
+    "flash_segments": "1 (0x8000000 + 0x400, normalizeFlashSegments unit 1024)",
+    "job": "POST /flash/jobs job_id=6 -> succeeded, bytes_written=1024/1024, segments_done=1/1",
+    "after": "target_epoch=35 target_execution=running",
+    "note": "No /memory/write endpoint exists; .rtt_cb RAM segment at 0x20008000 is initialised by target _start()"
+  },
+  "F1_uart_rx": {
+    "result": "FAIL",
+    "config": "PUT /uart/0/config 200 {enabled:true}, rx_gpio=4, 115200 8N1, usage=log",
+    "subscribed": "stream_id=120",
+    "frames": 81,
+    "payload_sample": "all 0x00 bytes (length varies 1-6 bytes per frame) for the whole 3s+3s window",
+    "conclusion": "UART RX stream is active and delivers frames, but no valid text/CSV from PA9 is received; rx_gpio=4 / physical wiring or baud mismatch not resolved. Not passed."
+  },
+  "F2_rtt_two_channels_and_ram_sampler": {
+    "result": "PARTIAL",
+    "rtt_auto_search": {
+      "config": "PUT /rtt/config search 0x20000000+131072 poll 10000us",
+      "state": "rtt/up/0 running available=true; rtt/up/1 running available=true",
+      "up0_frames": 24,
+      "up0_sample": "log tick=1996 value=3992\\nlog tick=1997 value=3994...",
+      "up1_frames": 24,
+      "up1_sample": "1996,3992\\n1997,3994... (CSV)"
+    },
+    "rtt_fixed_0x20008000": {
+      "config": "PUT /rtt/config control_block_address=0x20008000 search=null",
+      "state": "running",
+      "note": "re-bind generated stream 128/129; further samples not printed after fixed switch"
+    },
+    "ram_sampler_10ms": {
+      "create": "POST /samplers 201 sampler_id=6 source=memory/6 period_us=10000 ranges=[{addr 0x20000000,len 16}]",
+      "events": ["sampler.state running", "stream.started memory/6"],
+      "frames": 311,
+      "decoded_payload_version_u32=1, ranges=1, stream_id=0?, sample fields visible; random-looking 16 bytes every 10ms (0x20000000 is MBEDTLS/stack area, not our variable)",
+      "concurrent_with_rtt": true
+    },
+    "note": "RTT text/CSV real binary frames confirmed; RAM sampler runs concurrently at 10ms. Fixed-address branch re-bound but sample capture after switch not explicitly printed. Treat as RTT PASS / full F2 partial."
+  },
+  "F3_sampler_behaviour": {
+    "result": "NOT VERIFIED",
+    "checked": "sampler_id 3,4,6 created then DELETE /samplers/{id} 200 state=stopped; stream.ended observed for reconfigure",
+    "not_checked": "behaviour after flash/reset not auto re-enabling old address; ELF variable-name sampling; invalidated fixed RTT address"
+  },
+  "F4_gdb": {
+    "result": "PARTIAL",
+    "tcp_3333": "connected (net.connect 3333 192.168.4.1 -> 'GDB TCP 3333 connected')",
+    "not_checked": "breakpoint, halt/resume via GDB, explicit detach, web-side disconnect cleanup, final controller=none after GDB detach"
+  },
+  "final_status_after_ws_close": "controller=none target_execution=unknown target_state=connected target_epoch=35"
+}

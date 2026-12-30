@@ -1,0 +1,21 @@
+{
+  "group": "B",
+  "id": "B1-B3 (后端部分)",
+  "ran_at": "2026-12-23",
+  "device": "http://192.168.4.1",
+  "boot_id": "ed3e0376cd86aedd",
+  "method": "用同一 control 连接连续发 9 个不同 X-MagicLink-Request 的 POST /target/halt，再重放第 1 个请求、并用同 request_id 改 body",
+  "result": {
+    "dedup_slots": 8,
+    "window_ms": 60000,
+    "first_8": "503 backend_unavailable (目标未连接，但请求被接受并占用去重槽)",
+    "ninth": "429 request_cache_full: Dedup window is full; no operation executed",
+    "replay_first": "503 + X-MagicLink-Replayed: true（回放同响应）",
+    "conflict_same_id_different_body": "409 request_id_conflict: Request ID already reserved; no operation executed"
+  },
+  "verdict": "PASS (B 组后端 429/dedup/conflict 语义正确)",
+  "not_covered": [
+    "B1/B3 的前端 UI 层（按钮 actionBusy 禁用、429 提示文案）需要 Playwright 浏览器自动化；当前 @playwright/test 1.65.1 期望 chromium revision 1255，本机 D:\\Caches\\ms-playwright 只有 1243，离线无浏览器包，npx playwright install 需联网下载。",
+    "board-web.mjs（UI 只读验收）同样因缺少 chromium-1255 无法完成；已临时把 1243 复制成 1255 后能启动，但页面连接状态断言失败在 getByRole('button', {name:'未连接'}) 超时——设备实际已连接（见截图：header 显示 已连接），说明脚本对初始页面状态有假设（需进一步核对脚本与当前固件页面是否一致），属 UI 验收脚本维护问题，不影响设备端 B 组语义。"
+  ]
+}

@@ -5,7 +5,7 @@ MagicLink 是基于 ESP32-S3 的无线调试器。ESP32-S3 通过 SWD 连接目�
 > 本仓库是 2026-12-26 的交接版（Handover）。开发板和 STM32F407 目标均已实测。成品板（FinishedBoard）项目不在本仓库里。
 
 - 网页首页：`http://magiclink.lan/`（通用名，连上热点后可直接打开；备用 `http://192.168.4.1/`）；多板同现场时用每板专属地址 `http://magiclink-<device_id>.lan/`（热点内）或 `http://magiclink-<device_id>.local/`（热点内和路由器 LAN 均可），例如 `F7840C` → `http://magiclink-f7840c.lan/`
-- 默认热点：`MagicLink-<MAC 后 3 字节>`，例如 `MagicLink-F7840C`，密码 `magiclink`
+- 默认热点：`MagicLink-<MAC 后 3 字节>`，例如 `MagicLink-F7840C`
 - 公开仓库：<https://github.com/Mocen-Bear/MagicLink>
 
 ---
@@ -22,7 +22,7 @@ MagicLink 是基于 ESP32-S3 的无线调试器。ESP32-S3 通过 SWD 连接目�
 
 ### 2. Wi-Fi 与热点
 
-- 默认开启 AP 热点，密码 `magiclink`，地址 `192.168.4.1`；
+- 默认开启 AP 热点，地址 `192.168.4.1`；连接需用设备热点密码（出厂密码见设备标签，可在网页或接口中修改）；
 - 热点内可用 `http://magiclink.lan/` 访问网页（板载 DNS 把 `magiclink.lan` 解析到自己，不依赖外网 DNS）；没连热点时该域名无法解析；
 - 每板专属 mDNS 主机名 `magiclink-<device_id>.local`（device_id 为 MAC 后 3 字节小写，如 `magiclink-f7840c.local`）：热点内和 STA 连上路由器后都能解析，多块板在同一现场时用它区分；
 - 默认热点名 `MagicLink-<MAC后3字节>`；
@@ -103,7 +103,7 @@ MagicLink 是基于 ESP32-S3 的无线调试器。ESP32-S3 通过 SWD 连接目�
 快速上手：
 
 1. 用 `build/magiclink.bin` 烧录 ESP32-S3（地址 `0x10000`），或自己 `idf.py build`；
-2. 连上热点 `MagicLink-XXXXXX`（密码 `magiclink`）；
+2. 连上热点 `MagicLink-XXXXXX`（默认密码见设备标签）；
 3. 浏览器打开 `http://magiclink.lan/`（多块板同现场时打开 `http://magiclink-<device_id>.lan/` 或 `.local`）；
 4. 探针页连接 STM32，终端页配置 RTT / UART 并订阅，绘图页选数据源和解析格式。
 

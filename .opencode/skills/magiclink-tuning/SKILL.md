@@ -30,9 +30,9 @@ Get-ChildItem   # 应看到 README.md、components、main、scripts、docs、fir
 | STM32 测试目标 | `firmware/stm32-test/STM32-Target-Test/`（`src/main.c`、`build.ps1`） |
 | ESP32 烧录地址 | `firmware/esp32/`（`bootloader.bin@0x0` 等） |
 
-### 现场网络（不用问）
+### 现场网络
 
-- 现场路由器：SSID **`Magician`**，密码 **`robomaster`**。
+- 现场路由器的 SSID 和密码由负责人提供，不在仓库里写明；拿到后填到下面的命令里。
 - 板子出厂默认没连路由器，要先配 STA；热点是 `MagicLink-<device_id>`。
 
 ## 1. 认字段
@@ -51,11 +51,11 @@ Get-ChildItem   # 应看到 README.md、components、main、scripts、docs、fir
 电脑连到板子热点后，在仓库根目录下跑：
 
 ```powershell
-node scripts/board-network.mjs Magician robomaster
+node scripts/board-network.mjs <路由器SSID> <路由器密码>
 node scripts/board-fleet-identity.mjs <车号> http://192.168.4.1
 ```
 
-网页等价：连板子热点 → 打开 `http://192.168.4.1/` → 「网络」面板填 `Magician` / `robomaster` → 保存。
+网页等价：连板子热点 → 打开 `http://192.168.4.1/` → 「网络」面板填现场路由器的 SSID 和密码 → 保存。
 
 核对：`GET /api/v1/network` 里 `sta.connected == true`，记下 `sta.ip`、`device_id`；`GET /api/v1/fleet` 里 `fleet.self.car == <车号>`。断电重启仍保留。
 
@@ -63,7 +63,7 @@ node scripts/board-fleet-identity.mjs <车号> http://192.168.4.1
 
 ## 3. 找到并认准目标板
 
-电脑连到 `Magician` 后，在仓库根目录下：
+电脑连到现场路由器后，在仓库根目录下：
 
 ```powershell
 node tools/fleet/discover.mjs          # 人读
@@ -131,7 +131,7 @@ node tools/fleet/discover.mjs --json   # 机读
 - WS hello 拿 `connection_id`，第二个 hello 得 `connection_busy`；
 - 烧录轮询到 `succeeded`，`target_epoch` 增加；
 - 读内存出 `de c0 a7 11 ...`；采样收到 `ML` 帧；
-- 现场看 STM32 板：不响、PH10 蓝灯 1Hz 闪；ESP32 仍在 `Magician` 网内。
+- 现场看 STM32 板：不响、PH10 蓝灯 1Hz 闪；ESP32 仍在现场路由器网内。
 
 ## 10. 纪律
 

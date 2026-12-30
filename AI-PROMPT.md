@@ -10,12 +10,12 @@
 
 - 仓库根目录就是 ESP-IDF 工程：`components/`、`main/`（源码）、`scripts/`（辅助脚本）、`docs/`（指南与接口）、`firmware/`（预编译镜像）、`evidence/`（验证记录）。
 - ESP32 板子的热点名由 MAC 后 3 字节自动生成（`MagicLink-<6位>`），**不要**手工改热点名。板子身份字段：`device_id`（MAC 后 3 字节）和可写的车号 `car`（存 NVS）。
-- 现场路由器：SSID `Magician`，密码 `robomaster`。板子默认没连路由器，需要配 STA。
+- 现场路由器的 SSID 和密码由负责人另给，不在仓库里写明。板子默认没连路由器，需要配 STA。
 
 ## 第一步：配网络和车号
 
-1. 电脑先连板子热点（不会就先看 `docs/guides-zh/怎么烧进ESP32.md`），访问 `http://192.168.4.1/`，在「网络」面板填现场路由器 SSID `Magician` 和密码 `robomaster` 保存；或跑：
-   `node scripts/board-network.mjs Magician robomaster`（在仓库根目录下）。
+1. 电脑先连板子热点（不会就先看 `docs/guides-zh/怎么烧进ESP32.md`），访问 `http://192.168.4.1/`，在「网络」面板填现场路由器的 SSID 和密码（见 `docs/guides-zh/怎么烧进ESP32.md`）保存；或跑：
+   `node scripts/board-network.mjs <路由器SSID> <路由器密码>`（在仓库根目录下）。
 2. 查 `GET /api/v1/network`，确认 `sta.connected=true`，记下 `sta.ip`、`device_id`、`mdns_host`。
 3. 写车号（把 `<车号>` 换成你要的名字）：
    `node scripts/board-fleet-identity.mjs <车号> http://192.168.4.1`
@@ -23,7 +23,7 @@
 
 ## 第二步：确认板子身份
 
-在连着现场路由器 `Magician` 的电脑上：
+在连着现场路由器的电脑上：
 
 ```
 node tools/fleet/discover.mjs
